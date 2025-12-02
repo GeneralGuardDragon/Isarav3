@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-// Daftar soal sapaan
+// 🎥 Daftar soal sapaan
 const soalSapaan = [
   { kata: 'Halo', video: '/video/kata-sapaan/halo.mp4' },
   { kata: 'Apa kabar', video: '/video/kata-sapaan/apa_kabar.mp4' },
@@ -16,12 +16,12 @@ const soalSapaan = [
   { kata: 'Selamat Tinggal', video: '/video/kata-sapaan/selamat_tinggal.mp4' },
 ];
 
-// Fungsi acak array
+// 🔀 Fungsi acak array
 function shuffleArray(arr) {
   return [...arr].sort(() => Math.random() - 0.5);
 }
 
-// Fungsi acak pilihan
+// 🔀 Fungsi acak pilihan
 function acakPilihan(jawaban, semua) {
   const pilihan = new Set([jawaban]);
   while (pilihan.size < 3) {
@@ -74,23 +74,24 @@ export default function GameSapaanPage() {
   };
 
   const handleNext = () => {
-    if (current + 1 < soalList.length) {
-      setCurrent(current + 1);
-    } else {
-      setCurrent(-1); // selesai
-    }
+    if (current + 1 < soalList.length) setCurrent(current + 1);
+    else setCurrent(-1);
   };
 
+  // 🌟 Tampilan selesai
   if (current === -1) {
     const bonus = score === soalSapaan.length * 10 ? 20 : 0;
     const total = score + bonus;
 
     return (
-      <div className="p-4 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-green-700">🎉 Selesai!</h1>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-100 to-white text-center space-y-4">
+        <h1 className="text-3xl font-bold text-green-600">🎉 Selesai!</h1>
         <p className="text-lg">Skor: {score} + Bonus: {bonus}</p>
         <p className="text-xl font-semibold">Total: {total} poin</p>
-        <Link href="/games" className="inline-block mt-4 text-blue-600 underline">
+        <Link
+          href="/games"
+          className="mt-4 inline-block bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition font-semibold"
+        >
           ← Kembali ke Pilihan Game
         </Link>
       </div>
@@ -103,32 +104,37 @@ export default function GameSapaanPage() {
 
   const soal = soalList[current];
 
+  // 🌈 Tampilan utama game
   return (
-    <div className="p-4 space-y-4">
-      <h1 className="text-xl font-bold text-center">Game Kata Sapaan</h1>
-      <p className="text-center">Soal ke {current + 1} dari {soalList.length}</p>
+    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white p-6 flex flex-col items-center">
+      <h1 className="text-2xl font-bold text-blue-700 mb-2">💬 Game Kata Sapaan</h1>
+      <p className="text-gray-600 mb-4">
+        Soal ke <span className="font-semibold">{current + 1}</span> dari {soalList.length}
+      </p>
 
-      <div className="bg-white shadow rounded-lg p-4 text-center">
+      <div className="bg-white rounded-2xl shadow-lg p-4 w-full max-w-md text-center mb-6">
         <video
           src={soal.video}
           autoPlay
           controls
           muted
-          className="w-full max-w-sm mx-auto rounded-md shadow"
+          className="w-full rounded-xl border border-blue-200 shadow"
         />
-        <p className="mt-2 font-semibold">Apa arti dari isyarat ini?</p>
+        <p className="mt-3 text-lg font-semibold text-gray-800">
+          Apa arti dari isyarat ini?
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-md">
         {pilihan.map((pil) => (
           <button
             key={pil}
             onClick={() => handleJawab(pil)}
-            className={`p-2 rounded-lg font-bold transition ${
+            className={`py-2 rounded-xl font-bold shadow transition-all duration-200 ${
               selected === pil
                 ? pil === soal.kata
-                  ? 'bg-green-500 text-white'
-                  : 'bg-red-500 text-white'
+                  ? 'bg-green-500 text-white scale-105'
+                  : 'bg-red-500 text-white scale-105'
                 : 'bg-blue-100 hover:bg-blue-200'
             }`}
           >
@@ -138,11 +144,14 @@ export default function GameSapaanPage() {
       </div>
 
       {showResult && (
-        <div className="text-center">
-          <p className="text-lg">
+        <div className="mt-6 text-center">
+          <p className="text-lg font-medium">
             {selected === soal.kata ? '✅ Benar!' : `❌ Salah, jawaban: ${soal.kata}`}
           </p>
-          <button onClick={handleNext} className="mt-2 px-4 py-2 bg-blue-600 text-white rounded">
+          <button
+            onClick={handleNext}
+            className="mt-3 px-6 py-2 bg-blue-500 text-white rounded-full font-bold shadow hover:bg-blue-600 transition"
+          >
             Next
           </button>
         </div>

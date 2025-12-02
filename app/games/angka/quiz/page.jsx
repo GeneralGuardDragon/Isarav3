@@ -5,10 +5,7 @@ import Link from 'next/link';
 
 const soalAngka = Array.from({ length: 10 }, (_, i) => {
   const angka = i + 1;
-  return {
-    angka,
-    video: `/video/angka/${angka}.mp4`,
-  };
+  return { angka, video: `/video/angka/${angka}.mp4` };
 });
 
 function shuffleArray(array) {
@@ -39,10 +36,8 @@ export default function GameAngkaPage() {
 
   useEffect(() => {
     if (soalList.length === 0 || current >= soalList.length) return;
-
     const soal = soalList[current];
     if (!soal) return;
-
     const opsi = acakPilihan(soal.angka, soalAngka);
     setPilihan(opsi);
     setSelected(null);
@@ -59,37 +54,25 @@ export default function GameAngkaPage() {
   };
 
   const handleNext = () => {
-    if (current + 1 < soalList.length) {
-      setCurrent((c) => c + 1);
-    } else {
-      setCurrent(-1); // selesai
-    }
+    if (current + 1 < soalList.length) setCurrent((c) => c + 1);
+    else setCurrent(-1);
   };
 
   useEffect(() => {
     if (current === -1) {
       const bonus = score === soalAngka.length * 10 ? 20 : 0;
       const total = score + bonus;
-
-      // ✅ Tambahkan ke total poin
       const existing = parseInt(localStorage.getItem('totalPoin') || '0');
       localStorage.setItem('totalPoin', existing + total);
 
-      // ✅ Ambil username dari profil
       const nama = localStorage.getItem('username') || 'Guest';
-
-      // ✅ Simpan ke leaderboard
       let leaderboard = JSON.parse(localStorage.getItem('leaderboard') || '[]');
       const existingIndex = leaderboard.findIndex((item) => item.nama === nama);
-
       if (existingIndex !== -1) {
-        if (leaderboard[existingIndex].poin < total) {
-          leaderboard[existingIndex].poin = total;
-        }
+        if (leaderboard[existingIndex].poin < total) leaderboard[existingIndex].poin = total;
       } else {
         leaderboard.push({ nama, poin: total });
       }
-
       localStorage.setItem('leaderboard', JSON.stringify(leaderboard));
     }
   }, [current]);
@@ -97,50 +80,60 @@ export default function GameAngkaPage() {
   if (current === -1) {
     const bonus = score === soalAngka.length * 10 ? 20 : 0;
     const total = score + bonus;
-
     return (
-      <div className="p-4 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-green-700">🎉 Selesai!</h1>
-        <p className="text-lg">Skor: {score} + Bonus: {bonus}</p>
-        <p className="text-xl font-semibold">Total: {total} poin</p>
-        <Link href="/games" className="inline-block mt-4 text-blue-600 underline">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 to-white p-6 text-center">
+        <h1 className="text-3xl font-extrabold text-green-700 mb-4">🎉 Selesai!</h1>
+        <p className="text-lg font-medium text-gray-700">Skor: {score} + Bonus: {bonus}</p>
+        <p className="text-xl font-bold text-sky-700 mt-2">Total: {total} poin</p>
+        <Link
+          href="/games"
+          className="inline-block mt-6 bg-gradient-to-r from-sky-500 to-blue-600 text-white px-6 py-3 rounded-full font-bold shadow hover:scale-105 transition"
+        >
           ← Kembali ke Pilihan Game
         </Link>
       </div>
     );
   }
 
-  if (soalList.length === 0) return <p className="text-center p-4">Memuat soal...</p>;
+  if (soalList.length === 0) {
+    return <p className="text-center p-6 text-gray-600">Memuat soal...</p>;
+  }
 
   const soal = soalList[current];
 
   return (
-    <div className="p-4 space-y-4">
-      <h1 className="text-xl font-bold text-center">Game Angka (Video)</h1>
-      <p className="text-center">Soal ke {current + 1} dari {soalList.length}</p>
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 to-white flex flex-col items-center p-6 space-y-6">
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-sky-700 text-center drop-shadow">
+        🎮 Game Angka BISINDO
+      </h1>
+      <p className="text-gray-600 font-medium text-center">
+        Soal ke <span className="font-bold text-sky-700">{current + 1}</span> dari {soalList.length}
+      </p>
 
-      <div className="bg-white shadow rounded-lg p-4 text-center">
+      {/* Video soal */}
+      <div className="bg-white shadow-lg rounded-2xl p-4 text-center w-full max-w-sm">
         <video
           src={soal.video}
           autoPlay
-          controls
           muted
-          className="w-full max-w-sm mx-auto rounded-md shadow"
+          controls
+          className="w-full rounded-xl shadow-md border border-gray-200"
         />
-        <p className="mt-2 font-semibold">Angka berapa ini?</p>
+        <p className="mt-3 font-semibold text-gray-800 text-lg">Angka berapa ini?</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      {/* Pilihan Jawaban */}
+      <div className="grid grid-cols-3 gap-3 max-w-sm w-full">
         {pilihan.map((pil) => (
           <button
             key={pil}
             onClick={() => handleJawab(pil)}
-            className={`p-2 rounded-lg font-bold transition ${
+            className={`p-3 rounded-xl font-bold text-lg shadow transition transform ${
               selected === pil
                 ? pil === soal.angka
-                  ? 'bg-green-500 text-white'
-                  : 'bg-red-500 text-white'
-                : 'bg-blue-100 hover:bg-blue-200'
+                  ? 'bg-green-500 text-white scale-105'
+                  : 'bg-red-500 text-white scale-95'
+                : 'bg-blue-100 hover:bg-blue-200 hover:scale-105'
             }`}
           >
             {pil}
@@ -148,13 +141,19 @@ export default function GameAngkaPage() {
         ))}
       </div>
 
+      {/* Feedback + Tombol Next */}
       {showResult && (
-        <div className="text-center">
-          <p className="text-lg">
-            {selected === soal.angka ? '✅ Benar!' : `❌ Salah, jawaban: ${soal.angka}`}
+        <div className="text-center mt-2">
+          <p className="text-lg font-medium">
+            {selected === soal.angka
+              ? '✅ Benar!'
+              : `❌ Salah, jawaban yang benar adalah ${soal.angka}`}
           </p>
-          <button onClick={handleNext} className="mt-2 px-4 py-2 bg-blue-600 text-white rounded">
-            Next
+          <button
+            onClick={handleNext}
+            className="mt-3 px-6 py-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-full font-semibold shadow hover:scale-105 transition"
+          >
+            Lanjut →
           </button>
         </div>
       )}

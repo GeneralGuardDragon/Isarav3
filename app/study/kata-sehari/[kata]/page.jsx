@@ -8,7 +8,7 @@ export default function DetailKataSehari() {
   const { kata } = useParams();
   const videoRef = useRef(null);
 
-  const formatKata = kata.replace(/-/g, ' '); // ubah "terima-kasih" ke "terima kasih"
+  const formatKata = kata.replace(/-/g, ' '); // ubah "terima-kasih" → "terima kasih"
 
   useEffect(() => {
     if (videoRef.current) {
@@ -29,24 +29,42 @@ export default function DetailKataSehari() {
   };
 
   return (
-    <div className="min-h-screen p-4 bg-white flex flex-col items-center">
-      <Link href="/study/kata-sehari" className="self-start mb-4 text-lg font-bold">← Kembali</Link>
-      <h1 className="text-2xl font-bold mb-4 capitalize">{formatKata}</h1>
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white p-6 flex flex-col items-center">
+      {/* Tombol kembali */}
+      <Link
+        href="/study/kata-sehari"
+        className="self-start mb-4 text-blue-700 font-semibold hover:underline"
+      >
+        ← Kembali
+      </Link>
 
-      <div className="w-full max-w-lg bg-blue-50 rounded-xl shadow-md p-4 mb-6">
+      {/* Judul kata */}
+      <h1 className="text-3xl font-bold text-blue-700 mb-6 capitalize">
+        {formatKata}
+      </h1>
+
+      {/* Video area */}
+      <div className="w-full max-w-lg bg-white border border-blue-100 rounded-2xl shadow-md p-4 mb-8">
         <video
           ref={videoRef}
-          src={`/video/kata-sehari/${kata}.mp4`} // contoh: /video/kata-sehari/terima-kasih.mp4
+          src={`/video/kata-sehari/${kata}.mp4`}
           className="w-full rounded-lg"
           controls={false}
         />
       </div>
 
+      {/* Tombol kontrol */}
       <div className="flex gap-6">
-        <button onClick={handleStop} className="bg-blue-200 px-6 py-2 rounded-full shadow hover:bg-blue-300">
+        <button
+          onClick={handleStop}
+          className="bg-blue-200 px-6 py-2 rounded-full font-semibold shadow hover:bg-blue-300 transition"
+        >
           ⏸️ Berhenti
         </button>
-        <button onClick={handleReplay} className="bg-blue-200 px-6 py-2 rounded-full shadow hover:bg-blue-300">
+        <button
+          onClick={handleReplay}
+          className="bg-blue-200 px-6 py-2 rounded-full font-semibold shadow hover:bg-blue-300 transition"
+        >
           🔁 Ulangi
         </button>
       </div>

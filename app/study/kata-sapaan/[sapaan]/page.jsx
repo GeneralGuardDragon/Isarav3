@@ -18,9 +18,11 @@ export default function SapaanDetail() {
   }, [sapaan]);
 
   const handleStop = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
+    if (videoRef.current) videoRef.current.pause();
+  };
+
+  const handlePlay = () => {
+    if (videoRef.current) videoRef.current.play();
   };
 
   const handleReplay = () => {
@@ -31,29 +33,49 @@ export default function SapaanDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-white p-4 flex flex-col items-center">
-      <Link href="/study/kata-sapaan" className="self-start mb-4 text-lg font-bold">← Kembali</Link>
-      <h1 className="text-2xl font-bold mb-4 capitalize">{sapaan.replace(/-/g, ' ')}</h1>
+    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white flex flex-col items-center p-6">
+      {/* Tombol kembali */}
+      <div className="w-full max-w-lg">
+        <Link
+          href="/study/kata-sapaan"
+          className="inline-block text-blue-600 font-semibold hover:underline mb-6"
+        >
+          ← Kembali ke Daftar Sapaan
+        </Link>
+      </div>
 
-      <div className="w-full max-w-lg bg-blue-50 rounded-xl shadow-md p-4 mb-6">
+      {/* Judul */}
+      <h1 className="text-3xl font-bold text-blue-700 mb-6 capitalize text-center">
+        {sapaan.replace(/-/g, ' ')}
+      </h1>
+
+      {/* Video */}
+      <div className="w-full max-w-lg bg-white rounded-2xl shadow-md p-4 mb-6">
         <video
           ref={videoRef}
           src={`/video/kata-sapaan/${videoFile}`}
           controls={false}
-          className="w-full rounded-lg"
+          className="w-full rounded-lg shadow"
         />
       </div>
 
-      <div className="flex gap-6">
+      {/* Tombol kontrol */}
+      <div className="flex gap-4 flex-wrap justify-center">
         <button
           onClick={handleStop}
-          className="bg-blue-200 px-6 py-2 rounded-full shadow hover:bg-blue-300"
+          className="bg-blue-200 text-gray-800 px-6 py-2 rounded-full font-semibold shadow hover:bg-blue-300 transition"
         >
           ⏸️ Berhenti
         </button>
         <button
+          onClick={handlePlay}
+          className="bg-blue-200 text-gray-800 px-6 py-2 rounded-full font-semibold shadow hover:bg-blue-300 transition"
+        >
+          ▶️ Lanjut
+        </button>
+        <button
           onClick={handleReplay}
-          className="bg-blue-200 px-6 py-2 rounded-full shadow hover:bg-blue-300"
+          className="bg-blue-200 text-gray-800 px-6 py-2 rounded-full font-semibold shadow hover:bg-blue-300 transition"
         >
           🔁 Ulangi
         </button>

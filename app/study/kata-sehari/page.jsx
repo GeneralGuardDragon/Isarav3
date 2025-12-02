@@ -16,18 +16,31 @@ const kataList = [
 
 export default function KataSehariPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white p-4">
-      <Link href="/study" className="text-lg font-bold mb-4 inline-block">← Kembali</Link>
-      <h1 className="text-2xl font-bold text-center mb-6">Kata Sehari-hari</h1>
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white p-6">
+      {/* Tombol kembali */}
+      <Link
+        href="/study"
+        className="text-blue-700 font-semibold hover:underline inline-block mb-6"
+      >
+        ← Kembali ke Daftar Materi
+      </Link>
 
+      {/* Judul */}
+      <h1 className="text-3xl font-bold text-center text-blue-700 mb-8">
+        Kata Sehari-hari
+      </h1>
+
+      {/* Daftar kata */}
       <div className="flex justify-center">
-        <div className="flex flex-col gap-3 w-full max-w-xs">
+        <div className="flex flex-col gap-4 w-full max-w-sm">
           {kataList.map((kata, index) => (
             <Link
               key={index}
-              href={`/study/kata-sehari/${encodeURIComponent(kata.toLowerCase().replace(/\s+/g, '-'))}`}
+              href={`/study/kata-sehari/${encodeURIComponent(
+                kata.toLowerCase().replace(/\s+/g, '-')
+              )}`}
             >
-              <button className="bg-white rounded-lg shadow p-3 text-center font-medium hover:bg-blue-100 transition w-full">
+              <button className="bg-white w-full py-3 rounded-full shadow-md text-lg font-semibold text-gray-800 hover:bg-blue-100 hover:scale-[1.02] transition transform duration-150">
                 {kata}
               </button>
             </Link>

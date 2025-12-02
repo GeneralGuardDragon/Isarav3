@@ -2,44 +2,55 @@
 
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { ArrowLeft, PlayCircle } from 'lucide-react';
 
 export default function AngkaCover() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white p-6 flex flex-col justify-between relative">
-      {/* Tombol kembali */}
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 to-white flex flex-col items-center justify-between relative overflow-hidden">
+
+      {/* Tombol Kembali */}
       <button
         onClick={() => router.back()}
-        className="absolute top-4 left-4 text-sm bg-gray-200 px-3 py-1 rounded-full hover:bg-gray-300 font-semibold shadow"
+        className="absolute top-4 left-4 flex items-center space-x-1 text-sky-700 bg-white/80 backdrop-blur px-3 py-1.5 rounded-full shadow hover:bg-sky-100 transition text-sm font-medium"
       >
-        ← Kembali
+        <ArrowLeft size={16} />
+        <span>Kembali</span>
       </button>
 
-      <div className="flex flex-col items-center text-center mt-10">
-        <h1 className="text-2xl font-bold mb-4 text-gray-800">Angka</h1>
+      {/* Konten Utama */}
+      <main className="flex flex-col items-center text-center mt-20 px-6">
+        <h1 className="text-3xl font-extrabold text-sky-700 drop-shadow mb-4">
+          Tebak Angka
+        </h1>
 
-        <Image
-          src="/img/angka.jpg"
-          alt="Angka BISINDO"
-          width={200}
-          height={200}
-          className="rounded-xl mb-4"
-        />
+        <div className="relative w-48 h-48 sm:w-56 sm:h-56 mb-4">
+          <Image
+            src="/img/angka.jpg"
+            alt="Angka BISINDO"
+            fill
+            className="rounded-2xl shadow-lg object-cover border-4 border-white"
+          />
+        </div>
 
-        <p className="mb-4 text-gray-700 font-medium">
-          Tebak angka dari isyarat BISINDO. Siap belajar?
+        <p className="text-gray-700 text-base sm:text-lg mb-6 font-medium max-w-sm">
+          Ayo tebak angka-angka dalam Bahasa Isyarat BISINDO dan kumpulkan poin sebanyak mungkin! ✋
         </p>
 
         <button
           onClick={() => router.push('/games/angka/quiz')}
-          className="bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-blue-600"
+          className="flex items-center space-x-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white px-6 py-3 rounded-full font-bold shadow-md hover:scale-105 hover:shadow-lg transition transform"
         >
-          Mulai Sekarang
+          <PlayCircle size={22} />
+          <span>Mulai Sekarang</span>
         </button>
-      </div>
+      </main>
 
-      <div className="h-16"></div>
+      {/* Footer */}
+      <footer className="w-full text-center text-xs text-gray-500 py-4">
+        © 2025 ISYARA — Belajar Bahasa Isyarat Menjadi Mudah 🤟
+      </footer>
     </div>
   );
 }

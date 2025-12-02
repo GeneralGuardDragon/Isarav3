@@ -32,8 +32,8 @@ export default function PerkenalanCover() {
         </p>
 
         <button
-          onClick={() => router.push('/games/sehari-hari/quiz')}
-          className="bg-green-500 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-green-600"
+          onClick={() => router.push('/games/perkenalan/quiz')}
+          className="bg-green-500 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-green-600 transition"
         >
           Mulai Sekarang
         </button>
